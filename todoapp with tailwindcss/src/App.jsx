@@ -7,12 +7,13 @@ function App() {
   const [input, setInput] = useState("");
   const [deadline, setDeadline] = useState("");
   const [todos, setTodos] = useState([]);
+  // const [todoCount,  setTodoCount] = useState(0)
 
   // editing states
   const [editingId, setEditingId] = useState(null);
   const [editText, setEditText] = useState("");
   const [editDeadline, setEditDeadline] = useState("");
-
+  
   // toast notific.. states
   const [toast, setToast] = useState("");
   const [notifiedIds, setNotifiedIds] = useState([]);
@@ -31,6 +32,8 @@ function App() {
           completed: false,
         },
       ]);
+
+      setTodoCount(prev => prev+1)
 
       setInput("");
       setDeadline("");
@@ -120,6 +123,8 @@ function App() {
         <h1 className="text-3xl font-bold text-center text-gray-900 mb-6">
           REACT TODO LIST
         </h1>
+
+        <h2>No. of Todo: {todos.length}</h2>
 
         {/* toast notification  */}
         {toast && (
